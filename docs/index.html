@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>半步工作室 · Midstep Studio</title>
+<meta name="description" content="從畫畫開始，在圖像設計、研究和軟體之間，尋找讓創作更順手的做法。">
+<link rel="icon" type="image/png" href="bird.png">
+<link rel="stylesheet" href="site.css">
+<script defer src="works/browse.js"></script>
+</head>
+<body class="home">
+<a class="skip" href="#main"><span lang="zh-Hant">到正文</span><span lang="en">Skip to content</span></a>
+<header class="mast wrap">
+  <a class="brand local" href="./"><img src="./mark.svg" width="547" height="128" alt="半步 Midstep"></a>
+  <nav>
+    <a class="local" href="./" aria-current="page"><span lang="zh-Hant">工作室</span><span lang="en">Studio</span></a>
+    <a class="local" href="./works/"><span lang="zh-Hant">作品目錄</span><span lang="en">Work</span></a>
+    <a class="guest" href="https://github.com/midstep/.github/issues"><span lang="zh-Hant">留言</span><span lang="en">Notes</span> <span aria-hidden="true">↗</span></a>
+    <button id="language" type="button" hidden aria-label="English">EN</button>
+  </nav>
+</header>
+<main id="main">
+<section class="intro">
+  <div class="wrap">
+    <div class="lede">
+      <p class="eyebrow"><span lang="zh-Hant">Midstep Studio</span><span lang="en">半步工作室</span></p>
+      <h1><span lang="zh-Hant">半步工作室</span><span lang="en">Midstep Studio</span></h1>
+      <p lang="zh-Hant">從畫畫起步，在圖像、研究與軟體之間來回。<br>喜歡把說不清的差別，做成能親手試的東西。</p>
+      <p lang="en">We began with drawing. We use visual design, research and software to make subtle differences easy to see and try.</p>
+      <a class="local link" href="./works/"><span lang="zh-Hant">翻閱作品</span><span lang="en">Explore the work</span> <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <img class="coast" src="shore.svg" alt="" width="1080" height="632">
+</section>
+<section class="wrap origin">
+  <div class="story">
+    <p class="eyebrow"><span lang="zh-Hant">起點</span><span lang="en">Beginnings</span></p>
+    <h2 lang="zh-Hant">從一塊布說起</h2>
+    <h2 lang="en">It started with a piece of cloth</h2>
+    <div lang="zh-Hant">
+      <p>起初，想學的是怎麼畫好一個角色。把題目愈拆愈小，最後桌上只剩兩塊白布。一塊平放，另一塊被提起一角。怎麼讓人一眼看出差別？</p>
+      <p>後來畫到袖口，想讓它看起來懸著，卻愈畫愈像被壓住。試著把影子挪開，才發現畫面裡少了那麼一小截桌面。</p>
+      <p>這也是「半步」的樣子。一隻腳落了地，另一隻還抬著，剛好能回頭看一眼。</p>
+    </div>
+    <div lang="en">
+      <p>We set out to draw a person. The smaller we made the exercise, the less was left on the table. In the end, just two pieces of cloth. How could we show that one corner had been lifted?</p>
+      <p>Later, a cuff we meant to draw in the air looked pressed flat. Moving the shadow let a sliver of the table show through.</p>
+      <p>Our bird has one foot on the ground and the other still in the air. Just enough time for a second look.</p>
+    </div>
+  </div>
+  <figure id="sketch">
+    <svg viewBox="0 0 520 275" aria-hidden="true">
+      <path class="grain" d="M44 216L472 216M56 227L328 227M211 238L487 238"/>
+      <path id="shadow" d="M85 189 C127 157 138 116 181 87 Q213 79 260 87 C306 96 353 76 381 77 Q404 78 439 67 C411 109 421 136 374 166 Q360 190 328 186 Q311 184 287 196 C265 210 248 201 213 196 C157 211 133 188 85 189Z"/>
+      <path id="linen" d="M85 189 C127 157 138 116 181 87 Q213 79 260 87 C306 96 353 76 381 77 Q404 78 439 67 C411 109 421 136 374 166 Q360 190 328 186 Q311 184 287 196 C265 210 248 201 213 196 C157 211 133 188 85 189Z"/>
+      <path class="fold" d="M89 188 Q142 164 164 131 Q137 173 120 183 C164 181 172 202 213 196 Q168 190 150 185 Q171 177 180 154 Q156 175 130 179Z M185 184 C242 155 254 196 322 144 Q307 178 240 177 Q207 175 185 184Z M225 199 Q265 204 287 181 C315 146 360 188 422 90 C388 177 334 146 301 186 Q305 173 346 177 C319 174 299 191 284 197 Q261 209 225 199Z M199 123 Q219 98 296 105 C330 108 391 88 418 81 Q355 114 293 111 C259 109 246 98 199 123Z"/>
+      <path class="seam" d="M98 184 Q147 153 161 115M185 93 C224 85 263 107 345 89 Q399 85 429 75M210 189 Q253 205 281 189M336 181 Q367 183 374 161M306 144 C338 123 365 133 399 96"/>
+    </svg>
+    <figcaption><label for="move"><span lang="zh-Hant">挪一挪影子</span><span lang="en">Move the shadow</span></label>
+    <input id="move" type="range" min="0" max="100" value="65" dir="ltr">
+    </figcaption>
+  </figure>
+</section>
+<section class="wrap methods">
+  <div class="section-title">
+    <h2 lang="zh-Hant">半步的手藝</h2><h2 lang="en">What we make</h2>
+  </div>
+  <div class="skills">
+    <section><h3 lang="zh-Hant">圖像與設計</h3><h3 lang="en">Visual design</h3>
+    <p lang="zh-Hant">畫一個記號，也替它想好縮到頁角、換了底色之後，哪幾筆一定得看得見。</p>
+    <p lang="en">Draw a mark with an eye for the strokes that need to survive at the corner of a page or against a different background.</p></section>
+    <section><h3 lang="zh-Hant">研究與比較</h3><h3 lang="en">Research</h3>
+    <p lang="zh-Hant">把兩種做法放到同一個例子裡試。哪裡省了力氣，換了什麼條件又會失手，都留給人核對。</p>
+    <p lang="en">Try two approaches on the same example. Show where each saves effort and what makes it fall short.</p></section>
+    <section><h3 lang="zh-Hant">軟體與工具</h3><h3 lang="en">Software</h3>
+    <p lang="zh-Hant">從一段反覆操作的流程裡，挑出適合交給程式的步驟。遇到需要眼光的地方，留一個可以自己選的機會。</p>
+    <p lang="en">Find the repeatable parts of a task and turn them into a tool, leaving room for your judgment where it matters.</p></section>
+  </div>
+</section>
+<section class="wrap invitation">
+  <div>
+    <h2 lang="zh-Hant">第二次打開的時候</h2><h2 lang="en">The second time around</h2>
+    <p lang="zh-Hant">第一次打開一件作品，或許只是好奇。半步希望隔一陣子，當你碰到同樣的事，還會想起它，回來再用一次。</p>
+    <p lang="en">Curiosity might bring you here once. We hope something you find stays useful enough to come back to the next time you need it.</p>
+  </div>
+  <div class="ask">
+    <p lang="zh-Hant">上次交稿，哪一步讓你重做了？</p>
+    <p lang="en">What did you have to redo the last time you handed off a project?</p>
+    <a lang="zh-Hant" class="link" href="https://github.com/midstep/.github/issues/new?body=%E6%88%91%E6%83%B3%E5%AE%8C%E6%88%90%E7%9A%84%E4%BA%8B%EF%BC%9A%0A%0A%E4%B8%8A%E4%B8%80%E6%AC%A1%E5%8D%A1%E4%BD%8F%E6%88%96%E5%BE%97%E9%87%8D%E5%81%9A%E7%9A%84%E5%9C%B0%E6%96%B9%EF%BC%9A%0A%0A%E5%A6%82%E6%9E%9C%E8%83%BD%E6%94%B9%E8%AE%8A%E4%B8%80%E4%BB%B6%E4%BA%8B%EF%BC%8C%E6%88%91%E5%B8%8C%E6%9C%9B%EF%BC%9A%0A%0A%EF%BC%88%E8%AB%8B%E7%94%A8%E8%99%9B%E6%A7%8B%E4%BE%8B%E5%AD%90%EF%BC%8C%E4%B8%8D%E5%BF%85%E9%99%84%E5%8E%9F%E5%A7%8B%E6%AA%94%E3%80%82%E9%80%99%E5%89%87%E7%95%99%E8%A8%80%E6%9C%83%E5%85%AC%E9%96%8B%E3%80%82%EF%BC%89">留一個例子 <span aria-hidden="true">↗</span></a>
+    <a lang="en" class="link" href="https://github.com/midstep/.github/issues/new?body=What%20I%20was%20trying%20to%20do%3A%0A%0AWhere%20I%20got%20stuck%20or%20had%20to%20redo%20something%3A%0A%0AWhat%20would%20have%20helped%3A%0A%0A(Use%20an%20invented%20example.%20No%20files%20needed.%20This%20note%20will%20be%20public.)">Share an example <span aria-hidden="true">↗</span></a>
+    <small lang="zh-Hant">留言會在 GitHub 公開。用虛構的例子就好，不必附原稿。</small>
+    <small lang="en">GitHub notes are public. An invented example is enough.</small>
+  </div>
+</section>
+</main>
+<footer class="end wrap">
+  <span>半步工作室 <span class="dot">·</span> Midstep Studio</span>
+  <div><a href="https://github.com/midstep">GitHub ↗</a><a href="https://github.com/midstep/.github/issues"><span lang="zh-Hant">公開留言</span><span lang="en">Leave a note</span> ↗</a></div>
+</footer>
+</body></html>

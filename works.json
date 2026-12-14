@@ -1,0 +1,16 @@
+[
+  {
+    "id": "001",
+    "date": "2026-12-14",
+    "kind": "工具",
+    "kindEn": "Tool",
+    "stage": "早期探索",
+    "stageEn": "Early study",
+    "title": "透明 PNG 檢查",
+    "titleEn": "PNG Inspector",
+    "summary": "逐一查看透明圖裡的零星色點和小孔，選擇保留、清除或填補，再另存副本。",
+    "summaryEn": "Inspect stray pixels and pinholes in a transparent image. Keep, erase or fill each one before saving a copy.",
+    "url": "https://midstep.github.io/png-check/",
+    "info": "https://github.com/midstep/png-check"
+  }
+]
