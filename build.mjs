@@ -3,7 +3,9 @@ import {strict as assert} from 'node:assert'
 
 const file = name => new URL(name,import.meta.url)
 const read = name => readFileSync(file(name),'utf8').replaceAll('\r\n','\n')
-const data = JSON.parse(read('works.json'))
+const source = JSON.parse(read('works.json'))
+assert(Array.isArray(source))
+const data = source.map(w=>({info:'',...w}))
 const home = read('docs/index.html')
 const ids = new Set()
 const fields = 'id date title titleEn kind kindEn stage stageEn summary summaryEn url info'.split(' ')
@@ -12,17 +14,17 @@ const esc = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replac
   .replaceAll('"','&quot;').replaceAll("'",'&#39;')
 const both = (zh,en) => '<span lang="zh-Hant">'+esc(zh)+'</span><span lang="en">'+esc(en)+'</span>'
 const zh = 'zh-Hant'
-assert(Array.isArray(data))
 for(const w of data) {
   assert.deepEqual(Object.keys(w).sort(),[...fields].sort(),'record keys')
   for(const field of fields) {
     const s=w[field]
-    assert(typeof s==='string'&&s.trim()===s&&s.length&&s.length<=500&&!/[\u0000-\u001f\u007f]/.test(s),field)
+    assert(typeof s==='string'&&s.trim()===s&&(s.length||field==='info')&&s.length<=500&&!/[\u0000-\u001f\u007f]/.test(s),field)
   }
   assert(/^\d{3,9}$/.test(w.id)&&Number(w.id)>0&&!ids.has(+w.id),'duplicate or invalid ID '+w.id)
   ids.add(+w.id)
   assert(/^[1-9]\d{3}-\d\d-\d\d$/.test(w.date)&&new Date(w.date).toISOString().slice(0,10)===w.date,'date '+w.id)
   for(const col of ['url','info']){
+    if(col==='info'&&!w.info)continue
     const link=new URL(w[col])
     assert(link.protocol==='https:'&&!link.username&&!link.password&&!link.port&&
       (link.hostname==='midstep.github.io'||(link.hostname==='github.com'&&link.pathname.startsWith('/midstep/'))),
@@ -42,7 +44,8 @@ const entry = w => [
   '    <h2><a href="'+esc(w.url)+'">'+both(w.title,w.titleEn)+'</a></h2>',
   '    <p>'+both(w.summary,w.summaryEn)+'</p>',
   '  </div>',
-  '  <div class="worklinks"><a class="link" href="'+esc(w.url)+'">'+both('開啟作品','Open')+' <span aria-hidden="true">↗</span></a><a href="'+esc(w.info)+'">'+both('說明','Details')+'</a></div>',
+  '  <div class="worklinks"><a class="link" href="'+esc(w.url)+'">'+both('開啟作品','Open')+' <span aria-hidden="true">↗</span></a>'+
+    (w.info&&w.info!==w.url?'<a href="'+esc(w.info)+'">'+both('說明','Details')+'</a>':'')+'</div>',
   '</article>'
 ].join('\n')
 const select = (key,text,en) => '<label id="'+key+'-label">'+both(text,en)+'<select id="'+key+'"></select></label>'
