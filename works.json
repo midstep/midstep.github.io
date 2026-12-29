@@ -26,5 +26,19 @@
     "summaryEn": "Plan how many sheets to print for live portraits. Clip one half to the drawing and hand the matching slip to your guest.",
     "url": "https://midstep.github.io/portrait-slips/",
     "bilingual": true
+  },
+  {
+    "id": "003",
+    "date": "2026-12-29",
+    "kind": "工具",
+    "kindEn": "Tool",
+    "stage": "可使用",
+    "stageEn": "Ready to use",
+    "title": "分單划算嗎？",
+    "titleEn": "Is sorting by order worth it?",
+    "summary": "DTF 印店輸入兩種排法的膜長或報價和店內工價，算出裁切、分揀要省幾分鐘才打平。",
+    "summaryEn": "Compare film lengths or quotes for two DTF layouts. Find how much cutting and sorting time would cover the extra film cost.",
+    "url": "https://midstep.github.io/film-time/",
+    "bilingual": true
   }
 ]

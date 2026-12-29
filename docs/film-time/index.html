@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分單划算嗎？ · Film &amp; Time</title>
+<meta name="description" content="用膜費與裁切分揀時間比較混排和按單排。Compare film costs with time spent cutting and sorting a DTF batch.">
+<link rel="icon" href="../bird.png"><link rel="stylesheet" href="../site.css"><link rel="stylesheet" href="desk.css">
+<script defer src="calc.js"></script><script defer src="desk.js"></script>
+</head>
+<body>
+<a class="skip" href="#inputs" data-en="Go to inputs">到試算欄</a>
+<header class="mast wrap"><a id="home" class="brand" href="../"><img src="../mark.svg" width="547" height="128" alt="半步 Midstep"></a>
+<nav><a id="catalogue" href="../works/#work-003" data-en="Work index">作品目錄</a><button id="language" type="button">EN</button></nav></header>
+<main class="wrap">
+<section class="lead">
+<div><div class="eyeline" data-en="003　/　DTF PRINT SHOP">003　/　DTF 熱轉印</div>
+<h1 data-en="Is sorting by order worth it?">分單划算嗎？</h1>
+<p data-en="Compare two layouts for the same batch. How much cutting and sorting time would pay for the extra film?">同一批圖案按訂單分開排，裁切和分揀要快幾分鐘，才能省回多花的膜費？</p></div>
+<figure aria-label="A / B">
+<svg viewBox="0 0 400 154" aria-hidden="true">
+<defs>
+<g id="flower" fill="#af5135"><path d="M0-4C-9-24-19-4-7-2C-28 1-12 18-5 6C-9 23 12 19 6 6C22 17 25-5 8-3C18-19-3-21 0-4Z"/><circle r="3.4" fill="#ffeed0"/></g>
+<g id="peak" fill="#244f54"><path d="M-17 11-4-13 2-2 8-10 19 11Z"/><path d="m-10 2 6-11 4 8-5-2Z" fill="#f8f5ec"/></g>
+<g id="ball"><circle r="14" fill="#de9b36"/><path d="M-13 3Q-1-2 13 3M-10 8Q0 4 10 8" stroke="#fff7df" stroke-width="2.5" fill="none"/></g>
+</defs>
+<g stroke="#4d716b" stroke-width="1.5" fill="#fffef7"><path d="M18 20H162V134H18L23 125 18 117 23 109 18 101 23 93 18 85 23 77 18 69 23 61 18 53 23 45 18 37 23 29Z"/>
+<path d="M204 20H383V134H204L209 125 204 117 209 109 204 101 209 93 204 85 209 77 204 69 209 61 204 53 209 45 204 37 209 29Z"/></g>
+<g fill="#244f54" font-family="Georgia" font-size="17" font-style="italic"><text x="27" y="39">A</text><text x="213" y="39">B</text></g>
+<use href="#flower" x="51" y="60"/><use href="#peak" x="88" y="60"/><use href="#ball" x="128" y="60"/>
+<use href="#ball" x="51" y="103"/><use href="#flower" x="88" y="103"/><use href="#peak" x="128" y="103"/>
+<use href="#flower" x="240" y="60"/><use href="#flower" x="240" y="103"/><use href="#peak" x="291" y="60"/><use href="#peak" x="291" y="103"/><use href="#ball" x="343" y="60"/><use href="#ball" x="343" y="103"/>
+<path stroke="#597771" stroke-width="1.5" stroke-dasharray="4 4" d="M265 12V142M317 12V142"/>
+<g stroke="#254f52" stroke-width="1.5" fill="#afcfc2"><rect x="151" y="16" width="21" height="122" rx="9"/><rect x="370" y="16" width="21" height="122" rx="9"/><ellipse cx="161.5" cy="21" rx="9" ry="4"/><ellipse cx="380.5" cy="21" rx="9" ry="4"/></g>
+</svg>
+<figcaption data-en="A Mixed　 /　 B By order　 ·　 Diagram only">A 混排　 /　 B 按單排　 ·　 非實際用量</figcaption>
+</figure>
+</section>
+<noscript>請啟用 JavaScript 才能試算。Enable JavaScript to calculate.</noscript>
+<div class="actions"><span id="origin"></span><a href="#decision" data-en="Result ↓">看結果 ↓</a><button id="example" data-en="Load example">重載範例</button><button id="clear" data-en="Clear inputs">清空數字</button></div>
+<div class="bench">
+<section id="inputs" aria-label="Inputs">
+<div class="block">
+<h2><i>01</i><span data-en="Film cost per batch">同批膜費</span></h2>
+<p class="note" data-en="Replace all example values or clear them first. Compare identical artwork, quantities and film width. Include margins and gaps. For minimums or tiered pricing, use batch quotes.">先清空或逐欄換掉範例值。圖案、份數、膜寬都要相同。長度含邊距和留縫。有最低收費或階梯價，直接用整批報價。</p>
+<div class="row choice">
+<label><span data-en="How is film billed?">計費方式</span><select id="mode">
+<option value="metric" data-en="cm · cost per metre">公分 · 每公尺單價</option>
+<option value="inch" data-en="in · cost per inch">英吋 · 每英吋單價</option>
+<option value="foot" data-en="in · cost per foot">英吋 · 每英呎單價</option>
+<option value="quote" data-en="Two batch quotes">兩筆整批報價</option>
+</select></label>
+<label><span data-en="Currency · no conversion">幣別 · 不換匯</span><select id="currency"><option>TWD</option><option>USD</option><option>EUR</option><option data-en="Other" value="other">其他</option></select></label>
+</div>
+<div class="row">
+<label><span id="mixLabel">A 混排</span><span class="field"><input inputmode="decimal" id="mix" value="132"><small class="measure"></small></span></label>
+<label><span id="sortLabel">B 按單排</span><span class="field"><input inputmode="decimal" id="sort" value="150"><small class="measure"></small></span></label>
+</div>
+<label id="rateRow"><span id="rateLabel">每公尺膜費</span><span class="field"><input inputmode="decimal" id="rate" value="100"><small class="money"></small></span></label>
+<p id="quoteNote" class="note" hidden data-en="Enter each full quote for this batch. Exclude your cutting labour to avoid counting it twice.">填同批兩種排法各自的報價。扣掉下方要另算的店內人工，避免重複計入。</p>
+</div>
+<div class="block">
+<h2><i>02</i><span data-en="Cutting and sorting">裁切與分揀</span></h2>
+<label><span data-en="Value of one person-hour">一人一小時的工價</span><span class="field"><input inputmode="decimal" id="hour" value="360"><small class="money"></small></span></label>
+<label class="check"><input id="timed" type="checkbox" checked><span data-en="I can estimate both times">我能估出兩種排法的時間</span></label>
+<div id="timings">
+<p class="note" data-en="Time the whole batch from the first cut to the last checked order. Two people working for 4 minutes each count as 8 person-minutes.">從第一刀到最後一單核對完，算整批人力。兩人各忙 4 分鐘，請填 8 分鐘。</p>
+<div class="row">
+<label><span data-en="A Mixed">A 混排</span><span class="field"><input inputmode="decimal" id="timeA" value="10"><small data-en="min">分鐘</small></span></label>
+<label><span data-en="B By order">B 按單排</span><span class="field"><input inputmode="decimal" id="timeB" value="6"><small data-en="min">分鐘</small></span></label>
+</div>
+<label><span data-en="How far could the time difference be off?">兩者時間差可能上下偏幾分鐘？</span><span class="field"><input inputmode="decimal" id="uncertainty" value="0.5"><small data-en="± min">± 分鐘</small></span></label>
+<p class="note" data-en="Apply this margin once to the difference. Use 0 for a single estimate.">只對時間差加減一次。只看單一估計就填 0。</p>
+</div>
+</div>
+</section>
+<section class="result" id="decision" tabindex="-1" aria-live="polite" aria-atomic="true">
+<div id="verdict"></div>
+<div class="rule"></div>
+<div id="payback"></div>
+<div id="ledger"></div>
+<div id="action"></div>
+</section>
+</div>
+<div class="after"><span data-en="Up to seven digits before the decimal point and two after. Use a decimal point, no commas.">最多七位整數、小數兩位。小數請用點，勿填千分位逗號。</span><button id="print" data-en="Print estimate">列印試算</button></div>
+<details open><summary data-en="How to check the numbers">怎麼核對</summary>
+<p data-en="Round each layout’s film cost to two decimals before subtracting. Extra cost = B − A. Break-even minutes = extra cost × 60 ÷ hourly rate. Net advantage of B = (minutes saved ± margin) × hourly rate ÷ 60 − extra cost. Decisions use unrounded labour values.">各排法的膜費先各自四捨五入至小數兩位。多付膜費＝B − A。打平分鐘＝多付膜費 × 60 ÷ 工價。B 淨優勢＝（省下分鐘 ± 誤差）× 工價 ÷ 60 − 多付膜費。人工用未取整的值判斷。</p>
+<p data-en="Use one currency throughout. Changing the billing unit clears the length and rate fields. If you cannot estimate time, uncheck the time box. Test both layouts against the same batch before changing your process.">全程用同一幣別。變更計費方式會清空長度和膜費欄。不確定時間，取消勾選就能只看門檻。改流程前，先用同批圖案各試一次。</p>
+</details>
+<footer><p data-en="Free for commercial shop estimates. You can print or share your results. The calculator runs in this page and does not save or send your inputs. AI assisted with design, text and code.">可免費用於店內商業試算、列印或分享結果。資料只在本頁計算，不儲存或傳送輸入。設計、文案與程式由 AI 協助製作。</p>
+<p data-en="Estimates only. No layout or test print is produced. Actual waste, reprints, labour and savings are unverified. Time saved has value only if you can put it to use.">只做估算，不排圖、不試印。實際耗膜、重印、人工與節省金額未經驗證。省下時間能否轉成收益，取決於店內安排。</p>
+<a href="https://github.com/midstep/.github/issues" rel="noreferrer" data-en="Public feedback · Leave out customer and job details ↗">公開留言，請勿貼客戶及訂單資料 ↗</a></footer>
+</main></body></html>
