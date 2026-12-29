@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先回來的是二號 · 半步工作室</title>
+<meta name="description" content="一張取件票、一袋麵包，半步《一畫兩聯》的 30 秒短動畫。A 30-second animated spot for Midstep’s Portrait Pickup Slips.">
+<link rel="icon" href="../bird.png">
+<link rel="stylesheet" href="../site.css">
+<style>
+body {
+  --gold: #ffd565;
+  --light: #fff6dc;
+  --muted: #c0d6d0;
+  --line: #42605e;
+  color: var(--light);
+  background: radial-gradient(ellipse at 50% 24%, #224744 0%, #102b30 55%, #0c2328 100%);
+  min-height: 100vh;
+}
+.wrap { width: min(90%, 1100px, max(780px, 126svh)); }
+.mast { height: clamp(72px, 10svh, 96px); border-bottom: 1px solid var(--line); }
+.brand img { filter: brightness(0) invert(1); width: clamp(100px, 12vw, 145px); }
+nav a, #language { min-height: 44px; display: flex; align-items: center; }
+a:hover, button:enabled:hover, summary:hover { color: var(--gold); }
+.skip { background: var(--light); color: var(--ink); }
+a:focus-visible, button:focus-visible, video:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 4px;
+}
+.heading, .after { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 24px; }
+.heading { margin: clamp(20px, 3.5svh, 34px) 0 18px; }
+h1, html:lang(en) h1 { font-size: clamp(32px, 4vw, 54px); line-height: 1.2; }
+.meta { font-size: 15px; color: var(--muted); }
+.screen {
+  position: relative;
+  background: #000;
+  box-shadow: 0 16px 44px #0005;
+}
+video { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; }
+#play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+#play::before {
+  content: "";
+  width: clamp(58px, 7.5vw, 88px);
+  aspect-ratio: 1;
+  border: 2px solid var(--light);
+  border-radius: 50%;
+  background: #102b30ed;
+  box-shadow: 0 4px 18px #0005;
+}
+#play::after {
+  content: "";
+  position: absolute;
+  width: clamp(20px, 2.5vw, 28px);
+  aspect-ratio: 1;
+  clip-path: polygon(10% 0, 100% 50%, 10% 100%);
+  background: var(--light);
+}
+#play:hover::before, #play:focus-visible::before { background: #9a382b; }
+.after { margin: 22px 0 24px; align-items: center; }
+.after p { text-wrap: pretty; }
+#slips {
+  flex: none;
+  padding: 11px 20px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #14282d;
+  background: var(--gold);
+  border-radius: 4px;
+}
+#slips:hover { background: var(--light); }
+details { border-block: 1px solid var(--line); }
+summary { cursor: pointer; padding: 13px 0; color: var(--muted); font-size: 16px; }
+.track { max-width: 70ch; padding: 6px 0 18px; font-size: 16px; }
+.track p + p { margin-top: .8em; }
+.track time { color: var(--gold); font-variant-numeric: tabular-nums; margin-right: .65em; }
+.credit { color: var(--muted); font-size: 14px; padding: 22px 0 38px; max-width: 78ch; }
+#failure { color: var(--gold); padding-top: 12px; }
+#failure a { text-decoration-color: currentColor; }
+@media (max-width: 800px) {
+  .heading, .after { flex-direction: column; align-items: flex-start; }
+  .heading { gap: 6px; margin-bottom: 15px; }
+  .meta { font-size: 14px; }
+  .after { margin: 18px 0 20px; }
+}
+@media (max-width: 370px) {
+  h1, html:lang(en) h1 { font-size: 29px; }
+  .brand img { width: 84px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main"><span lang="zh-Hant">到正文</span><span lang="en">Skip to content</span></a>
+<header class="mast wrap">
+  <a class="brand local" href="../"><img src="../mark.svg" alt="半步 Midstep" width="547" height="128"></a>
+  <nav>
+    <a class="local" href="../works/#work-004"><span lang="zh-Hant">作品目錄</span><span lang="en">Work index</span></a>
+    <button id="language" hidden type="button">EN</button>
+  </nav>
+</header>
+<main id="main" class="wrap">
+  <div class="heading">
+    <h1 id="title"><span lang="zh-Hant">先回來的是二號</span><span lang="en">Back in Any Order</span></h1>
+    <p class="meta" id="format" lang="zh-Hant">30 秒短動畫 · 原創合成音效 · 無對白與音樂</p>
+    <p class="meta" id="format-en" lang="en">30-second animation · Original sound effects · No dialogue or music</p>
+  </div>
+  <div class="screen">
+    <video id="film" controls playsinline preload="none" poster="Festival-Still.jpg"
+      src="Back-in-Any-Order-HD.mp4" aria-labelledby="title" width="1920" height="1080">
+      <a href="Back-in-Any-Order-HD.mp4">MP4</a>
+    </video>
+    <button type="button" id="play" hidden></button>
+  </div>
+  <p id="failure" role="status" hidden>
+    <span lang="zh-Hant">無法播放。請試著直接</span><span lang="en">Playback failed. </span>
+    <a href="Back-in-Any-Order-HD.mp4"><span lang="zh-Hant">開啟影片</span><span lang="en">Open video</span> (MP4)</a>
+  </p>
+  <div class="after">
+    <p lang="zh-Hant">貓咪繞去買麵包，小狗先回攤位。兩張畫，該先交哪一張？</p>
+    <p lang="en">The cat stops for bread. The dog gets back first. Which portrait goes home first?</p>
+    <a id="slips" class="link local" href="../portrait-slips/">
+      <span lang="zh-Hant">列印《一畫兩聯》取件票</span><span lang="en">Print Portrait Pickup Slips</span>
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+  <details>
+    <summary><span lang="zh-Hant">畫面與音效的文字敘述</span><span lang="en">Visual and sound description</span></summary>
+    <div class="track" lang="zh-Hant">
+      <p><time>0:00</time>腳步聲響起。彩旗底下，戴紅帽的橘貓和戴藍框眼鏡的小狗走到人像速寫攤前。兩幅肖像擺在紅白條紋棚下，貓咪頭上浮出 01，小狗頭上浮出 02。</p>
+      <p><time>0:03</time>鉛筆沙沙作響，貓咪的肖像滑進畫面。兩張票都寫著 8 號攤、A 場、01、K7。紙張一響，客人聯滑向右方，畫家聯喀一聲夾上畫。換小狗的肖像，兩聯都印著 02、N4。</p>
+      <p><time>0:11</time>貓咪停在麵包店前，手裡多了一袋長麵包。小狗拿著票，踩著一串急促的腳步跑過去。畫面寫著「02 先回來了！」</p>
+      <p><time>0:15</time>貓咪的畫退到一旁。小狗的客人聯和畫家聯並排，都是 02、N4。叮一聲，黃色圓圈裡出現勾號，小狗的畫滑向牠。貓咪也回來了，兩聯對上 01、K7，又一聲叮，畫滑向貓咪。</p>
+      <p><time>0:23</time>兩幅畫並排，紙聲、筆聲和夾子聲接連響起。片尾寫著「半步 002 · 先回來的是二號 · 一畫兩聯」，可免費列印 A4 或 US Letter 版。網址是 midstep.github.io/portrait-slips/。</p>
+    </div>
+    <div class="track" lang="en">
+      <p><time>0:00</time>Footsteps. Under a string of flags, an orange cat in a red beret and a dog in blue glasses approach a portrait stand. Two portraits sit under the striped awning. A red 01 appears above the cat and a blue 02 above the dog.</p>
+      <p><time>0:03</time>A pencil scratches as the cat’s portrait slides in. Both slips read Booth 8, Batch A, 01 and K7. Paper rustles. The guest slip slides right and the artist slip clicks into place on the portrait. The same thing happens for the dog, with 02 and N4 on both slips.</p>
+      <p><time>0:11</time>The cat stops at a bakery. A bag of bread appears in one paw. The dog races past with a slip, feet pattering. A sign reads “02 is back first!”</p>
+      <p><time>0:15</time>The cat’s portrait slides aside. The dog’s guest and artist slips line up. Both read 02 and N4. A chime sounds, a check mark appears in a yellow circle and the portrait slides toward the dog. The cat returns. The slips match at 01 and K7. Another chime, another portrait delivered.</p>
+      <p><time>0:23</time>The portraits appear side by side. Paper rustles, a pencil scratches and a clip snaps. The end card reads “Midstep / 002 · Back in any order. · Portrait Pickup Slips · Print free / A4 + US Letter” and gives the address midstep.github.io/portrait-slips/.</p>
+    </div>
+  </details>
+  <div class="credit">
+    <p lang="zh-Hant">半步工作室為《一畫兩聯》製作的宣傳短片。片中票面為簡化示意。生成式 AI（OpenAI Codex）負責構思、角色設計、程式繪圖、音效合成與剪輯。</p>
+    <p lang="en">A Midstep Studio spot for Portrait Pickup Slips. The slips shown are simplified illustrations. Generative AI (OpenAI Codex) developed the concept, designed the characters, programmed the artwork, synthesized the sound effects and edited the film.</p>
+  </div>
+</main>
+<script>
+const language = document.querySelector('#language')
+const film = document.querySelector('#film')
+const play = document.querySelector('#play')
+const failure = document.querySelector('#failure')
+function showLanguage(english) {
+  const suffix = english ? '?lang=en' : ''
+  document.documentElement.lang = english ? 'en' : 'zh-Hant'
+  document.title = english ? 'Back in Any Order · Midstep Studio' : '先回來的是二號 · 半步工作室'
+  language.textContent = english ? '中文' : 'EN'
+  language.setAttribute('aria-label', english ? '切換至繁體中文' : 'English')
+  play.setAttribute('aria-label', english ? 'Play Back in Any Order' : '播放《先回來的是二號》')
+  film.setAttribute('aria-describedby', english ? 'format-en' : 'format')
+  for (const link of document.querySelectorAll('.local')) {
+    const target = new URL(link.href)
+    target.search = suffix
+    link.href = target.href
+  }
+}
+showLanguage(new URLSearchParams(location.search).get('lang') === 'en')
+language.hidden = false
+language.onclick = () => {
+  const english = document.documentElement.lang !== 'en'
+  showLanguage(english)
+  history.replaceState(null, '', location.pathname + (english ? '?lang=en' : '') + location.hash)
+}
+function showControls() {
+  film.controls = true
+  play.hidden = true
+  film.focus({preventScroll: true})
+}
+function failed() {
+  failure.hidden = false
+  showControls()
+}
+film.addEventListener('error', failed)
+film.addEventListener('play', showControls, {once: true})
+play.onclick = () => {
+  showControls()
+  film.play().catch(error => {
+    if (error.name !== 'AbortError') failed()
+  })
+}
+if (!film.error && film.paused) {
+  film.controls = false
+  play.hidden = false
+}
+</script>
+</body>
+</html>

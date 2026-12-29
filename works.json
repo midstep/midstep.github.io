@@ -40,5 +40,19 @@
     "summaryEn": "Compare film lengths or quotes for two DTF layouts. Find how much cutting and sorting time would cover the extra film cost.",
     "url": "https://midstep.github.io/film-time/",
     "bilingual": true
+  },
+  {
+    "id": "004",
+    "date": "2026-12-29",
+    "kind": "動畫",
+    "kindEn": "Animation",
+    "stage": "可觀看",
+    "stageEn": "Watch now",
+    "title": "先回來的是二號",
+    "titleEn": "Back in Any Order",
+    "summary": "貓咪去買麵包，小狗先回來領畫。兩張取件票怎麼配對？半步《一畫兩聯》的 30 秒短動畫。",
+    "summaryEn": "The cat stops for bread. The dog gets back first. How do the slips match up? A 30-second animated spot for Portrait Pickup Slips.",
+    "url": "https://midstep.github.io/back-in-any-order/",
+    "bilingual": true
   }
 ]
