@@ -113,6 +113,12 @@ summary { cursor: pointer; padding: 13px 0; color: var(--muted); font-size: 16px
 .viewbar select{color:var(--light);background:var(--night,#102b30);border:1px solid #7a9c94;border-radius:6px;padding:7px 9px;min-height:44px;max-width:100%}
 .viewbar a,.question a{font-size:15px;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .question{color:var(--muted);font-size:15px;margin-top:16px;text-wrap:pretty}
+.question strong{color:var(--light);font-weight:600}
+.question p{max-width:75ch}
+.question button{border:1px solid #7a9c94;color:var(--light);padding:6px 14px;min-height:44px;border-radius:6px;margin:8px 0}
+.question a{display:inline-block;padding:8px 0}
+#noteText{user-select:all;-webkit-user-select:all;white-space:pre-wrap;overflow-wrap:anywhere;background:#071c21;border-left:3px solid var(--gold);padding:10px 14px;margin:5px 0;font:inherit;color:var(--light)}
+#noteStatus{color:var(--gold)}
 #captionFail{color:var(--gold)}
 @media(max-width:450px){
   #transport{gap:2px;padding:0 3px 3px}
@@ -210,8 +216,17 @@ summary { cursor: pointer; padding: 13px 0; color: var(--muted); font-size: 16px
     </div>
   </details>
   <div class="question">
-    <p lang="zh-Hant">哪一秒你想倒回去看？<a id="zh-note" href="https://github.com/midstep/.github/issues">告訴我們當時在找什麼</a>。GitHub 留言會公開，請勿提供個人資料。</p>
-    <p lang="en">Did you replay a moment? <a id="en-note" href="https://github.com/midstep/.github/issues">Tell us what you were looking for.</a> GitHub comments are public. Please leave out personal details.</p>
+    <p lang="zh-Hant"><strong>哪一刻讓你回看？</strong> 說說時間、你做了什麼、為什麼。一路看完沒回看也可以。</p>
+    <p lang="en"><strong>What made you look again?</strong> Tell us when, what you did and why. Watching straight through counts too.</p>
+    <p lang="zh-Hant" id="save-zh" hidden>先拉回想說的那一刻。複製免帳號，不會送出。貼上後可改字或刪掉字幕欄。</p>
+    <p lang="en" id="save-en" hidden>Seek to the moment first. Copying needs no account and sends nothing. After pasting, edit the text or remove the captions line.</p>
+    <button id="copyMoment" type="button" hidden><span lang="zh-Hant">暫停並複製時間、字幕選擇與空白欄位</span><span lang="en">Pause and copy time, captions setting &amp; prompts</span></button>
+    <p id="noteStatus" role="status"></p>
+    <pre id="noteText" hidden></pre>
+    <p lang="zh-Hant">要交給半步，請登入 GitHub，在原串寫下或貼上回覆，確認後再送出。帳號名稱與留言都會公開，請勿附檔或提供個資。</p>
+    <p lang="en">To send feedback, sign in to GitHub and write or paste your reply in the thread. Review it before posting. Your username and comment will be public. Please omit files and personal details.</p>
+    <a lang="zh-Hant" id="zh-note" rel="noreferrer noopener" target="_blank" href="https://github.com/midstep/.github/issues/1">前往 004 公開試看串 #1 ↗</a>
+    <a lang="en" id="en-note" rel="noreferrer noopener" target="_blank" href="https://github.com/midstep/.github/issues/1">Open the public 004 thread #1 ↗</a>
   </div>
   <div class="credit">
     <p lang="zh-Hant">半步工作室為《一畫兩聯》製作的宣傳短片。片中票面為簡化示意。本片原名《先回來的是二號》。生成式 AI（OpenAI Codex）負責字幕、構思、角色設計、程式繪圖、音效合成與剪輯。</p>
@@ -224,13 +239,40 @@ const film = document.querySelector('#film')
 const play = document.querySelector('#play')
 const failure = document.querySelector('#failure')
 
-const issue='https://github.com/midstep/.github/issues/new?'
-for(const [id,title,body] of [
-  ['zh','004 放映回饋','我看到哪裡，當時在找什麼：\n我用的字幕（繁中、英文或關閉）：\n哪個動作或聲音讓我回看（沒回看也可以）：\n\n請勿提供個人資料，送出後內容會公開。'],
-  ['en','004 screening feedback','What I was looking for, and when:\nCaptions (Chinese, English, off):\nWhat made me replay a moment, if anything:\n\nThis is public. Please omit personal details.']
-]) document.getElementById(id+'-note').href=issue+new URLSearchParams({title,body})
+const copyMoment = document.getElementById('copyMoment')
+const noteText = document.getElementById('noteText')
+const noteStatus = document.getElementById('noteStatus')
+let request = 0
+copyMoment.hidden = document.getElementById('save-zh').hidden = document.getElementById('save-en').hidden = false
+copyMoment.onclick = async () => {
+  const token = ++request
+  film.pause()
+  const en = document.documentElement.lang === 'en'
+  const time = '0:' + film.currentTime.toFixed(2).padStart(5, '0')
+  const setting = document.getElementById('cc')
+  const selected = document.getElementById('cueSwitch').hidden ? '' : setting.value
+  const track = film.querySelectorAll('track')[selected]
+  const label = selected === '-1' ? (en ? 'Off' : '關閉')
+    : track?.srclang === 'zh-Hant' ? (en ? 'Traditional Chinese' : '繁中')
+    : track?.srclang === 'en' ? (en ? 'English' : '英文')
+    : (en ? 'Unknown' : '無法確認')
+  const text = en ? '004 · Back in Any Order · ' + time + '\nCaptions selected at copy time: ' + label + '\nWhat I did: ___\nWhy: ___'
+                  : '004 · 誰先回來都行 · ' + time + '\n複製當刻的字幕選擇：' + label + '\n當時的動作：＿＿\n原因：＿＿'
+  noteText.textContent = text
+  noteText.hidden = false
+  noteStatus.textContent = en ? 'Not sent.' : '尚未送出。'
+  try {
+    await navigator.clipboard.writeText(text)
+    if (token === request) noteStatus.textContent = en ? 'Copied. Not sent.' : '已複製，尚未送出。'
+  } catch {
+    if (token === request) noteStatus.textContent = en ? 'Select and copy the text below. Nothing was sent.' : '請手動選取下方文字複製，尚未送出。'
+  }
+}
 
 function showLanguage(english) {
+  request++
+  noteStatus.textContent = ''
+  noteText.hidden = true
 
   const suffix = english ? '?lang=en' : ''
   document.documentElement.lang = english ? 'en' : 'zh-Hant'
