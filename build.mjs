@@ -5,7 +5,7 @@ const file = name => new URL(name,import.meta.url)
 const read = name => readFileSync(file(name),'utf8').replaceAll('\r\n','\n')
 const source = JSON.parse(read('works.json'))
 assert(Array.isArray(source))
-const data = source.map(w=>({info:'',...w}))
+const data = source.map(w=>({info:'',bilingual:false,...w}))
 const home = read('docs/index.html')
 const ids = new Set()
 const fields = 'id date title titleEn kind kindEn stage stageEn summary summaryEn url info'.split(' ')
@@ -15,7 +15,8 @@ const esc = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const both = (zh,en) => '<span lang="zh-Hant">'+esc(zh)+'</span><span lang="en">'+esc(en)+'</span>'
 const zh = 'zh-Hant'
 for(const w of data) {
-  assert.deepEqual(Object.keys(w).sort(),[...fields].sort(),'record keys')
+  assert.equal(typeof w.bilingual,'boolean')
+  assert.deepEqual(Object.keys(w).sort(),[...fields,'bilingual'].sort(),'record keys')
   for(const field of fields) {
     const s=w[field]
     assert(typeof s==='string'&&s.trim()===s&&(s.length||field==='info')&&s.length<=500&&!/[\u0000-\u001f\u007f]/.test(s),field)
@@ -30,6 +31,7 @@ for(const w of data) {
       (link.hostname==='midstep.github.io'||(link.hostname==='github.com'&&link.pathname.startsWith('/midstep/'))),
       'Use a published studio link for '+w.id)
   }
+  if(w.bilingual)assert.equal(new URL(w.url).origin,'https://midstep.github.io')
   for(const [key,map] of Object.entries(labels)){
     assert(!map.has(w[key])||map.get(w[key])===w[key+'En'],'Inconsistent translation '+w[key])
     map.set(w[key],w[key+'En'])
@@ -41,10 +43,10 @@ const entry = w => [
   '  <div class="stamp"><a href="#work-'+w.id+'" class="perma" aria-label="#'+w.id+'">'+w.id+'</a><time datetime="'+w.date+'">'+w.date.replaceAll('-','.')+'</time></div>',
   '  <div class="workcopy">',
   '    <div class="type">'+both(w.kind,w.kindEn)+'<i></i>'+both(w.stage,w.stageEn)+'</div>',
-  '    <h2><a href="'+esc(w.url)+'">'+both(w.title,w.titleEn)+'</a></h2>',
+  '    <h2><a'+(w.bilingual?' class="local"':'')+' href="'+esc(w.url)+'">'+both(w.title,w.titleEn)+'</a></h2>',
   '    <p>'+both(w.summary,w.summaryEn)+'</p>',
   '  </div>',
-  '  <div class="worklinks"><a class="link" href="'+esc(w.url)+'">'+both('開啟作品','Open')+' <span aria-hidden="true">↗</span></a>'+
+  '  <div class="worklinks"><a class="link'+(w.bilingual?' local':'')+'" href="'+esc(w.url)+'">'+both('開啟作品','Open')+' <span aria-hidden="true">↗</span></a>'+
     (w.info&&w.info!==w.url?'<a href="'+esc(w.info)+'">'+both('說明','Details')+'</a>':'')+'</div>',
   '</article>'
 ].join('\n')

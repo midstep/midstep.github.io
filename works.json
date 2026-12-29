@@ -12,5 +12,19 @@
     "summaryEn": "Inspect stray pixels and pinholes in a transparent image. Keep, erase or fill each one before saving a copy.",
     "url": "https://midstep.github.io/png-check/",
     "info": "https://github.com/midstep/png-check"
+  },
+  {
+    "id": "002",
+    "date": "2026-12-29",
+    "kind": "紙品",
+    "kindEn": "Printables",
+    "stage": "可使用",
+    "stageEn": "Ready to use",
+    "title": "一畫兩聯",
+    "titleEn": "Portrait Pickup Slips",
+    "summary": "給現場速寫攤的中英取件票。按畫作數量試算張數，一聯夾畫，一聯給客人，回來時逐件核對。",
+    "summaryEn": "Plan how many sheets to print for live portraits. Clip one half to the drawing and hand the matching slip to your guest.",
+    "url": "https://midstep.github.io/portrait-slips/",
+    "bilingual": true
   }
 ]
