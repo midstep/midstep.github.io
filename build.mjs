@@ -5,10 +5,10 @@ const file = name => new URL(name,import.meta.url)
 const read = name => readFileSync(file(name),'utf8').replaceAll('\r\n','\n')
 const source = JSON.parse(read('works.json'))
 assert(Array.isArray(source))
-const data = source.map(w=>({info:'',bilingual:false,...w}))
+const data = source.map(w=>({info:'',infoTitle:'說明',infoTitleEn:'Details',bilingual:false,...w}))
 const home = read('docs/index.html')
 const ids = new Set()
-const fields = 'id date title titleEn kind kindEn stage stageEn summary summaryEn url info'.split(' ')
+const fields = 'id date title titleEn kind kindEn stage stageEn summary summaryEn url info infoTitle infoTitleEn'.split(' ')
 const labels = {kind:new Map(),stage:new Map()}
 const esc = value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
   .replaceAll('"','&quot;').replaceAll("'",'&#39;')
@@ -47,7 +47,7 @@ const entry = w => [
   '    <p>'+both(w.summary,w.summaryEn)+'</p>',
   '  </div>',
   '  <div class="worklinks"><a class="link'+(w.bilingual?' local':'')+'" href="'+esc(w.url)+'">'+both('開啟作品','Open')+' <span aria-hidden="true">↗</span></a>'+
-    (w.info&&w.info!==w.url?'<a href="'+esc(w.info)+'">'+both('說明','Details')+'</a>':'')+'</div>',
+    (w.info&&w.info!==w.url?'<a'+(new URL(w.info).origin==='https://midstep.github.io'?' class="local"':'')+' href="'+esc(w.info)+'">'+both(w.infoTitle,w.infoTitleEn)+'</a>':'')+'</div>',
   '</article>'
 ].join('\n')
 const select = (key,text,en) => '<label id="'+key+'-label">'+both(text,en)+'<select id="'+key+'"></select></label>'

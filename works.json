@@ -50,9 +50,12 @@
     "stageEn": "Watch now",
     "title": "誰先回來都行",
     "titleEn": "Back in Any Order",
-    "summary": "一隻貓、一隻小狗，跟兩張不能拿錯的畫。30 秒中英字幕短片，附畫面與音效敘述。",
-    "summaryEn": "A cat, a dog and two portraits to pick up. A 30-second animation with captions and a visual and sound description.",
+    "summary": "一隻貓、一隻小狗，跟兩張不能拿錯的畫。30 秒中英字幕短片，附畫面與音效敘述。另有 FFmpeg 練習，逐格檢查換鏡時的 ASS 字幕。",
+    "summaryEn": "A cat, a dog and two portraits to pick up. A 30-second animation with captions and a visual and sound description. Try the separate FFmpeg exercise to check ASS subtitles at a cut.",
     "url": "https://midstep.github.io/back-in-any-order/",
+    "info": "https://midstep.github.io/notes/ass-cut/",
+    "infoTitle": "字幕交付練習",
+    "infoTitleEn": "Subtitle exercise",
     "bilingual": true
   },
   {
