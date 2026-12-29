@@ -54,5 +54,19 @@
     "summaryEn": "The cat stops for bread. The dog gets back first. How do the slips match up? A 30-second animated spot for Portrait Pickup Slips.",
     "url": "https://midstep.github.io/back-in-any-order/",
     "bilingual": true
+  },
+  {
+    "id": "005",
+    "date": "2026-12-29",
+    "kind": "寫作練習",
+    "kindEn": "Writing exercise",
+    "stage": "可使用",
+    "stageEn": "Ready to use",
+    "title": "麵包店的暗號",
+    "titleEn": "The Bakery Password",
+    "summary": "一個紙袋，兩個說故事的人。點選原句找出誰知道得太早，再試改一句，留下最後的笑點。",
+    "summaryEn": "One paper bag, two narrators. Pick the line where someone knows too much, then change a sentence without losing the punchline.",
+    "url": "https://midstep.github.io/bakery/",
+    "bilingual": true
   }
 ]
