@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>先回來的是二號 · 半步工作室</title>
+<title>誰先回來都行 · 半步工作室</title>
 <meta name="description" content="一張取件票、一袋麵包，半步《一畫兩聯》的 30 秒短動畫。A 30-second animated spot for Midstep’s Portrait Pickup Slips.">
 <link rel="icon" href="../bird.png">
 <link rel="stylesheet" href="../site.css">
@@ -91,6 +91,47 @@ summary { cursor: pointer; padding: 13px 0; color: var(--muted); font-size: 16px
   h1, html:lang(en) h1 { font-size: 29px; }
   .brand img { width: 84px; }
 }
+
+/* The picture stops at the picture edge, even on a paused phone. */
+.player {background:#071c21; box-shadow:0 12px 34px #0004; border-radius:6px; overflow:hidden;}
+.player .screen {box-shadow:none}
+.player.enhanced video {cursor:pointer}
+#caption {display:grid; place-items:center; padding:4px 9px; box-sizing:border-box;
+  background:#071c21; color:#fff9e9; font-weight:550; font-size:clamp(16px,2.1vw,22px);
+  height:3.34em; line-height:1.3; text-align:center; white-space:pre-line}
+#transport{display:flex;align-items:center;gap:8px;padding:0 10px 4px;min-height:46px;flex-wrap:nowrap;background:#071c21;color:#fff6dc}
+#transport button {flex:0 0 44px;height:44px;display:grid;place-items:center;border-radius:50%;margin:0}
+#transport button:hover{color:#ffd565;background:#173b40}
+#transport button:disabled{opacity:.5}
+#transport svg {width:20px;height:20px;pointer-events:none}
+#transport button:focus-visible,#transport input:focus-visible{outline-offset:0}
+#scrub{width:100%;flex:1 1 auto;min-width:35px;height:40px;accent-color:#ffd565;margin:0;padding:0;cursor:pointer}
+#clock{font-size:14px;line-height:1;font-variant-numeric:tabular-nums;color:var(--muted);white-space:nowrap}
+#big{color:inherit} #play{padding:0}
+.viewbar{display:flex;justify-content:space-between;align-items:center;gap:5px 14px;flex-wrap:wrap;margin-top:10px;font-size:15px}
+.viewbar label{display:flex;flex-wrap:nowrap;align-items:center;gap:9px;white-space:nowrap}
+.viewbar select{color:var(--light);background:var(--night,#102b30);border:1px solid #7a9c94;border-radius:6px;padding:7px 9px;min-height:44px;max-width:100%}
+.viewbar a,.question a{font-size:15px;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.question{color:var(--muted);font-size:15px;margin-top:16px;text-wrap:pretty}
+#captionFail{color:var(--gold)}
+@media(max-width:450px){
+  #transport{gap:2px;padding:0 3px 3px}
+  #clock{font-size:12px} .viewbar{font-size:14px}
+  .viewbar a{font-size:14px}
+  #caption{height:3.6em;font-size:16px}
+}
+@media(max-width:365px){.wrap{width:93%}#caption{font-size:15px}.viewbar label{gap:5px}}
+@media(min-width:801px){.heading{margin:12px 0}.wrap{width:min(90%,1100px,max(710px,105svh))}}
+.player:fullscreen{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:stretch;background:#071c21;border-radius:0}
+.player:fullscreen .screen{flex:1;min-height:0;display:grid;place-items:center}
+.player:fullscreen video{height:100%;width:100%;min-height:0;object-fit:contain}
+.player:fullscreen #transport,.player:fullscreen #caption{flex-shrink:0}
+.player:fullscreen #caption{font-size:clamp(16px,3vh,40px)}
+.player:fullscreen #transport{padding-bottom:max(env(safe-area-inset-bottom),4px)}
+@media(max-height:510px) and (orientation:landscape){
+ .player:fullscreen #caption{font-size:14px;height:3.2em}
+}
+
 </style>
 </head>
 <body>
@@ -104,24 +145,48 @@ summary { cursor: pointer; padding: 13px 0; color: var(--muted); font-size: 16px
 </header>
 <main id="main" class="wrap">
   <div class="heading">
-    <h1 id="title"><span lang="zh-Hant">先回來的是二號</span><span lang="en">Back in Any Order</span></h1>
+    <h1 id="title"><span lang="zh-Hant">誰先回來都行</span><span lang="en">Back in Any Order</span></h1>
     <p class="meta" id="format" lang="zh-Hant">30 秒短動畫 · 原創合成音效 · 無對白與音樂</p>
     <p class="meta" id="format-en" lang="en">30-second animation · Original sound effects · No dialogue or music</p>
   </div>
+  <div class="player" id="player">
   <div class="screen">
     <video id="film" controls playsinline preload="none" poster="Festival-Still.jpg"
       src="Back-in-Any-Order-HD.mp4" aria-labelledby="title" width="1920" height="1080">
+      <track src="captions-zh.vtt" kind="captions" srclang="zh-Hant" label="繁中 · 字幕與音效" default>
+      <track src="captions-en.vtt" kind="captions" srclang="en" label="English · sounds">
       <a href="Back-in-Any-Order-HD.mp4">MP4</a>
     </video>
     <button type="button" id="play" hidden></button>
   </div>
+  <div id="caption" hidden></div>
+  <div id="transport" hidden>
+    <button type="button" id="toggle" aria-label="播放"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path/></svg></button>
+    <input id="scrub" type="range" min="0" max="30" step="0.01" value="0" aria-label="播放進度">
+    <span id="clock" aria-hidden="true">0:00 / 0:30</span>
+    <button type="button" id="mute" aria-label="靜音"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path/></svg></button>
+    <button type="button" id="big" aria-label="全螢幕"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path/></svg></button>
+  </div>
+  </div>
+  <div class="viewbar">
+    <label id="cueSwitch" hidden>
+      <span lang="zh-Hant">字幕</span><span lang="en">Captions</span>
+      <select id="cc">
+        <option value="0">繁中 · 含音效</option>
+        <option value="1">English · sounds</option>
+        <option value="-1">關閉 / Off</option>
+      </select>
+    </label>
+    <a id="take" href="captions-zh.vtt" download="captions-zh.vtt">下載繁中字幕</a>
+  </div>
+  <p id="captionFail" hidden role="status"><span lang="zh-Hant">字幕讀取失敗。下方另有畫面與音效的文字敘述。</span><span lang="en">Captions could not load. A visual and sound description is available below.</span></p>
   <p id="failure" role="status" hidden>
     <span lang="zh-Hant">無法播放。請試著直接</span><span lang="en">Playback failed. </span>
     <a href="Back-in-Any-Order-HD.mp4"><span lang="zh-Hant">開啟影片</span><span lang="en">Open video</span> (MP4)</a>
   </p>
   <div class="after">
-    <p lang="zh-Hant">貓咪繞去買麵包，小狗先回攤位。兩張畫，該先交哪一張？</p>
-    <p lang="en">The cat stops for bread. The dog gets back first. Which portrait goes home first?</p>
+    <p lang="zh-Hant">兩張畫，兩位客人。中間還有一家麵包店。</p>
+    <p lang="en">Two portraits, two customers and a bakery on the way back.</p>
     <a id="slips" class="link local" href="../portrait-slips/">
       <span lang="zh-Hant">列印《一畫兩聯》取件票</span><span lang="en">Print Portrait Pickup Slips</span>
       <span aria-hidden="true">→</span>
@@ -134,7 +199,7 @@ summary { cursor: pointer; padding: 13px 0; color: var(--muted); font-size: 16px
       <p><time>0:03</time>鉛筆沙沙作響，貓咪的肖像滑進畫面。兩張票都寫著 8 號攤、A 場、01、K7。紙張一響，客人聯滑向右方，畫家聯喀一聲夾上畫。換小狗的肖像，兩聯都印著 02、N4。</p>
       <p><time>0:11</time>貓咪停在麵包店前，手裡多了一袋長麵包。小狗拿著票，踩著一串急促的腳步跑過去。畫面寫著「02 先回來了！」</p>
       <p><time>0:15</time>貓咪的畫退到一旁。小狗的客人聯和畫家聯並排，都是 02、N4。叮一聲，黃色圓圈裡出現勾號，小狗的畫滑向牠。貓咪也回來了，兩聯對上 01、K7，又一聲叮，畫滑向貓咪。</p>
-      <p><time>0:23</time>兩幅畫並排，紙聲、筆聲和夾子聲接連響起。片尾寫著「半步 002 · 先回來的是二號 · 一畫兩聯」，可免費列印 A4 或 US Letter 版。網址是 midstep.github.io/portrait-slips/。</p>
+      <p><time>0:23</time>兩幅畫並排，紙聲、筆聲和夾子聲接連響起。片尾標出「Midstep / 002」，接著是「Back in any order.」和「Portrait Pickup Slips」，可免費列印 A4 或 US Letter 版。網址是 midstep.github.io/portrait-slips/。</p>
     </div>
     <div class="track" lang="en">
       <p><time>0:00</time>Footsteps. Under a string of flags, an orange cat in a red beret and a dog in blue glasses approach a portrait stand. Two portraits sit under the striped awning. A red 01 appears above the cat and a blue 02 above the dog.</p>
@@ -144,9 +209,13 @@ summary { cursor: pointer; padding: 13px 0; color: var(--muted); font-size: 16px
       <p><time>0:23</time>The portraits appear side by side. Paper rustles, a pencil scratches and a clip snaps. The end card reads “Midstep / 002 · Back in any order. · Portrait Pickup Slips · Print free / A4 + US Letter” and gives the address midstep.github.io/portrait-slips/.</p>
     </div>
   </details>
+  <div class="question">
+    <p lang="zh-Hant">哪一秒你想倒回去看？<a id="zh-note" href="https://github.com/midstep/.github/issues">告訴我們當時在找什麼</a>。GitHub 留言會公開，請勿提供個人資料。</p>
+    <p lang="en">Did you replay a moment? <a id="en-note" href="https://github.com/midstep/.github/issues">Tell us what you were looking for.</a> GitHub comments are public. Please leave out personal details.</p>
+  </div>
   <div class="credit">
-    <p lang="zh-Hant">半步工作室為《一畫兩聯》製作的宣傳短片。片中票面為簡化示意。生成式 AI（OpenAI Codex）負責構思、角色設計、程式繪圖、音效合成與剪輯。</p>
-    <p lang="en">A Midstep Studio spot for Portrait Pickup Slips. The slips shown are simplified illustrations. Generative AI (OpenAI Codex) developed the concept, designed the characters, programmed the artwork, synthesized the sound effects and edited the film.</p>
+    <p lang="zh-Hant">半步工作室為《一畫兩聯》製作的宣傳短片。片中票面為簡化示意。本片原名《先回來的是二號》。生成式 AI（OpenAI Codex）負責字幕、構思、角色設計、程式繪圖、音效合成與剪輯。</p>
+    <p lang="en">A Midstep Studio spot for Portrait Pickup Slips. The slips shown are simplified illustrations. Generative AI (OpenAI Codex) created the captions, developed the concept, designed the characters, programmed the artwork, synthesized the sound effects and edited the film.</p>
   </div>
 </main>
 <script>
@@ -154,13 +223,21 @@ const language = document.querySelector('#language')
 const film = document.querySelector('#film')
 const play = document.querySelector('#play')
 const failure = document.querySelector('#failure')
+
+const issue='https://github.com/midstep/.github/issues/new?'
+for(const [id,title,body] of [
+  ['zh','004 放映回饋','我看到哪裡，當時在找什麼：\n我用的字幕（繁中、英文或關閉）：\n哪個動作或聲音讓我回看（沒回看也可以）：\n\n請勿提供個人資料，送出後內容會公開。'],
+  ['en','004 screening feedback','What I was looking for, and when:\nCaptions (Chinese, English, off):\nWhat made me replay a moment, if anything:\n\nThis is public. Please omit personal details.']
+]) document.getElementById(id+'-note').href=issue+new URLSearchParams({title,body})
+
 function showLanguage(english) {
+
   const suffix = english ? '?lang=en' : ''
   document.documentElement.lang = english ? 'en' : 'zh-Hant'
-  document.title = english ? 'Back in Any Order · Midstep Studio' : '先回來的是二號 · 半步工作室'
+  document.title = english ? 'Back in Any Order · Midstep Studio' : '誰先回來都行 · 半步工作室'
   language.textContent = english ? '中文' : 'EN'
   language.setAttribute('aria-label', english ? '切換至繁體中文' : 'English')
-  play.setAttribute('aria-label', english ? 'Play Back in Any Order' : '播放《先回來的是二號》')
+  play.setAttribute('aria-label', english ? 'Play Back in Any Order' : '播放《誰先回來都行》')
   film.setAttribute('aria-describedby', english ? 'format-en' : 'format')
   for (const link of document.querySelectorAll('.local')) {
     const target = new URL(link.href)
@@ -175,27 +252,8 @@ language.onclick = () => {
   showLanguage(english)
   history.replaceState(null, '', location.pathname + (english ? '?lang=en' : '') + location.hash)
 }
-function showControls() {
-  film.controls = true
-  play.hidden = true
-  film.focus({preventScroll: true})
-}
-function failed() {
-  failure.hidden = false
-  showControls()
-}
-film.addEventListener('error', failed)
-film.addEventListener('play', showControls, {once: true})
-play.onclick = () => {
-  showControls()
-  film.play().catch(error => {
-    if (error.name !== 'AbortError') failed()
-  })
-}
-if (!film.error && film.paused) {
-  film.controls = false
-  play.hidden = false
-}
+
 </script>
+<script src="player.js"></script>
 </body>
 </html>
