@@ -1,0 +1,61 @@
+.mast{border-bottom:1px solid var(--fine)}
+.opening{display:grid;grid-template-columns: .9fr 1.35fr;gap:5%;align-items:center;padding:clamp(36px,5vw,75px) 0}
+.label,.jump{font:bold 14px/1.45 var(--sans);color:var(--clay);letter-spacing:.09em}
+h1{font-size:clamp(42px,4.55vw,68px);margin:.18em 0 .32em;letter-spacing:.01em}
+:lang(en) h1{font-size:clamp(44px,4.8vw,70px)}
+.intro-text{font-size:clamp(18px,1.4vw,21px);line-height:1.7;text-wrap:pretty}
+.pair,figcaption,#subs,.take div:first-child p{display:flex;align-items:center;flex-wrap:wrap}
+.pair{gap:14px 22px;margin-top:25px}
+.pair a,.pair button{font-size:16px}
+.link{gap:8px}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:12px;font-weight:650;line-height:1.45;padding:15px 21px;border-radius:7px;background:#164a49;color:white;text-decoration:none}
+.primary:hover,.primary:enabled:hover{background:#236460;color:white;text-decoration:none}
+.sub,figcaption{font-size:14px;line-height:1.65;color:var(--quiet)}
+.sub{margin-top:14px}
+.sub a,.take a{color:var(--lake);text-decoration-color:currentColor;font-weight:600}
+figure{min-width:0}
+video{display:block;aspect-ratio:16/9;width:100%;background:#102e34;border-radius:9px;box-shadow:0 9px 26px #18323418}
+video:focus-visible{outline:3px solid var(--clay)}
+#words{background:#112e36;color:white;text-align:center;font:500 17px/1.5 var(--sans);padding:10px 14px;border-radius:0 0 8px 8px;min-height:71px;text-wrap:balance}
+figure:has(#words:not([hidden])) video{border-radius:9px 9px 0 0}
+figcaption{visibility:visible;flex-direction:row;justify-content:space-between;gap:6px 10px;padding-top:10px;margin:0}
+#subs{gap:4px}
+#subs button{min-width:42px;padding:8px 10px;border-radius:5px}
+#subs button[aria-pressed=true]{background:#d9e7df;color:#124943;font-weight:650}
+#practice,.take{border-top:1px solid var(--fine);padding:38px 0 52px}
+#practice ol{counter-reset:item;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);padding:0;margin:24px 0 0;gap:4%}
+li{border-top:2px solid #aec0b5;padding-top:21px;counter-increment:item}
+li:before{content:'0'counter(item);font:italic 24px Georgia;color:var(--lake);display:inline-block}
+.jump{float:right;padding:10px 5px;font-variant-numeric:tabular-nums}
+.jump:hover{text-decoration:underline;text-underline-offset:4px}
+h3{margin:14px 0 10px;letter-spacing:.015em}
+li p,.take p,#check p{line-height:1.75}
+#check{display:grid;grid-template-columns:34% 1fr;gap:6%;align-items:center;background:#e6ebdf;padding:4% 5%;border-radius:10px}
+#check h2{margin:7px 0 16px;font-size:clamp(27px,2.3vw,35px)}
+.visual{background-color:#15363e;background-image:conic-gradient(#1e4148 25%,transparent 25% 50%,#1e4148 50% 75%,transparent 75%);background-size:36px 36px;padding:5%;border-radius:6px}
+.visual img{display:block;width:100%;height:auto;image-rendering:pixelated}
+#status:not(:empty){margin-top:15px;border-left:3px solid var(--clay);padding:6px 14px;color:#7b3622;background:#fffaf1}
+#status[data-result=ok]{color:#155046;border-color:#155046}
+.take{margin-top:54px;display:grid;grid-template-columns:1fr 1fr;gap:5%}
+.take p,.end{font-size:15px}
+.take div:first-child p{gap:12px 24px}
+@media(max-width:1120px){
+ .wrap{width:91%}
+ .opening{grid-template-columns: .95fr 1.15fr;gap:4%}
+ .pair{gap:12px 16px}.primary{padding:13px 15px}
+}
+@media(max-width:940px){
+ .wrap{width:min(90%,700px)}.opening,#check,.take,#practice ol{grid-template-columns:1fr;gap:28px}
+ .opening{padding:30px 0}.pair{margin-top:18px}#check{padding:6%}
+ .visual{width:min(65%,295px);padding:9px;margin:auto}
+ .take{margin-top:30px;padding:22px 0 34px}
+ #practice{padding:27px 0 36px}li{padding-top:14px}li h3{margin-top:6px}
+}
+@media(max-width:480px){
+ #words{font-size:15px;min-height:88px;padding:10px}
+ .pair{gap:12px 16px}.pair a,.pair button{font-size:15px}
+ .primary{padding:14px 13px}h1,:lang(en) h1{font-size:40px}
+ .intro-text{font-size:17px}.sub{margin-top:12px}
+ figcaption{font-size:13px}#subs button{padding:9px 7px;min-width:36px}
+ .jump{padding-top:7px}.take a{line-height:2.1}
+}

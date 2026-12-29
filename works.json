@@ -71,5 +71,19 @@
     "summaryEn": "One paper bag, two narrators. Pick the line where someone knows too much, then change a sentence without losing the punchline.",
     "url": "https://midstep.github.io/bakery/",
     "bilingual": true
+  },
+  {
+    "id": "006",
+    "date": "2026-12-30",
+    "kind": "操作練習",
+    "kindEn": "Hands-on tutorial",
+    "stage": "可使用",
+    "stageEn": "Ready to use",
+    "title": "留下那顆星",
+    "titleEn": "Keep the star",
+    "summary": "跟著 48 秒無聲短片，用透明 PNG 檢查清掉紙飛機旁的白點，留下金星。下載副本，回來核對自己存的圖。",
+    "summaryEn": "Follow a silent 48-second demo in PNG Inspector. Erase a stray speck, keep the star and check the copy you saved.",
+    "url": "https://midstep.github.io/keep-the-star/",
+    "bilingual": true
   }
 ]
