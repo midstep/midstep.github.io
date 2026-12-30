@@ -1,13 +1,19 @@
-// Landing. The cut-outs in the bird and its reflection let the water show through.
+// Midstep Studio · Shore. The cut-outs in the bird and its reflection let the water show through.
 (() => {
   'use strict'
   const canvas = document.querySelector('canvas')
   const control = document.querySelector('button')
   const still = matchMedia('(prefers-reduced-motion: reduce)')
-  const english = !navigator.language.startsWith('zh')
+  const english = document.documentElement.lang === 'en'
   if (english) {
+    document.documentElement.lang = 'en'
+    document.title = 'Shore · Midstep Studio'
+    const home = document.querySelector('header a')
+    home.href = '../'
+    home.setAttribute('aria-label', 'Back to Midstep Studio')
+    document.querySelector('small').textContent = 'By Midstep Studio with AI assistance'
     canvas.setAttribute('aria-label', 'A bird stands in the shallows, one foot raised. Tap the water or press Space to ripple its reflection.')
-    document.querySelector('nav').setAttribute('aria-label', 'Artwork')
+    document.querySelector('nav').setAttribute('aria-label', 'Animation controls')
   }
   const ink = '#222a3b'
   const bird = new Path2D(

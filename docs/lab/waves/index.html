@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>波峰先碰到哪裡？ · 半步工作室</title>
+  <meta name="description" content="水面上的圓，從岸邊看過去成了扁扁的橢圓。畫面上同樣遠的兩個點，哪個先碰到波峰？">
+  <link rel="canonical" href="https://midstep.github.io/lab/waves/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://midstep.github.io/lab/waves/">
+  <link rel="alternate" hreflang="en" href="https://midstep.github.io/en/lab/waves/">
+  <meta property="og:title" content="波峰先碰到哪裡？ · 半步工作室">
+  <meta property="og:description" content="水面上的圓，從岸邊看過去成了扁扁的橢圓。畫面上同樣遠的兩個點，哪個先碰到波峰？">
+  <meta property="og:url" content="https://midstep.github.io/lab/waves/">
+  <meta property="og:image" content="https://midstep.github.io/media/shore.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#faf5eb">
+  <link rel="icon" href="../../bird.png">
+  <link rel="stylesheet" href="../../studio.css">
+  <script defer src="../../wave.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">跳到內容</a><header class="mast"><div class="wrap bar">
+      <a class="brand" href="../../"><img src="../../mark.svg" width="547" height="128" alt="半步 Midstep 首頁"></a>
+      <nav aria-label="主要導覽"><a href="../../studio/">關於半步</a><a href="../../works/">作品</a><a href="../../lab/" aria-current="page">研究</a><a href="../../journal/">手記</a></nav>
+      <div class="utils"><a class="code" href="https://github.com/midstep">GitHub <svg viewBox="0 0 15 15" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 13 13 2M3 2h10v10"/></svg></a><a class="locale" lang="en" href="../../en/lab/waves/" aria-label="English">EN</a></div>
+    </div></header>
+  <main id="main" class="wrap inner"><article class="essay experiment"><div class="heading"><span class="rubric">研究　／　互動圖解</span><h1>波峰先碰到哪裡？</h1></div>
+        <p class="intro">水面上的圓，從岸邊看過去成了扁扁的橢圓。畫面上同樣遠的兩個點，哪個先碰到波峰？</p>
+        <div data-wave><noscript>請啟用 JavaScript 操作下圖。</noscript></div>
+        <div class="prose">
+        <h2>讓兩點同時碰到波峰</h2>
+        <p>按下重播。橘線是最前面那一道波峰。水平方向，波峰每秒走 0.61 個鳥身寬。順著畫面往下，只走這個距離的 23%。初始位置的 A 和 B 都離落點 0.40 個鳥身寬，A 在第 0.66 秒變色，B 卻要等到第 2.85 秒。</p>
+        <p>把高度和寬度的比值拉到 1，兩點會同時變色。保持這個比例，把落點向下挪一點，換 B 先到。</p>
+        <h2>把畫面裡的距離換回水面的距離</h2>
+        <p>先把垂直距離除以高度比例，恢復原來的長度。把它和水平距離當成直角三角形的兩股，斜邊長就是波峰要走的距離。程式用鳥身寬作為長度單位。</p>
+        <pre><code>distance = Math.hypot(dx, dy / ratio)
+time = distance / 0.61</code></pre>
+        <p>這裡只追第一道波峰的中心線。《水岸》的倒影在波峰前後會漸漸扭動，5.8 秒後整圈波紋消失。有些點，這一圈水波永遠到不了。</p>
+        <div class="choices"><a class="primary" href="../../shore/">試試《水岸》<svg class="arrow" viewBox="0 0 29 18" width="27" height="17" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true"><path d="M1 9H26m-7-7 7 7-7 7"/></svg></a><a class="more" href="https://github.com/midstep/midstep.github.io/blob/main/docs/wave.js">讀原始碼<svg viewBox="0 0 15 15" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 13 13 2M3 2h10v10"/></svg></a></div></div></article></main>
+  <footer><div class="wrap foot"><a class="home" href="../../"><svg width="46" height="46" viewBox="0 0 110 110" aria-hidden="true"><path fill-rule="evenodd" fill="currentColor" d="M54 79H63L50 100H62V106H37Z M76 77L93 95L107 89L110 95L91 103L69 82Z M29 23L66 14C77 -4 105 0 104 23L102 44Q100 83 63 86C49 87 38 82 31 74L0 79L34 49Q45 40 70 39L77 29ZM28 65Q44 45 81 46Q56 64 28 65ZM76 18a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z"/></svg><span>半步工作室</span></a>
+      <div class="utility"><a href="../../studio/#contact">聯絡</a><a href="https://github.com/midstep">GitHub <svg viewBox="0 0 15 15" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 13 13 2M3 2h10v10"/></svg></a><a href="https://github.com/midstep/.github/issues">公開留言 <svg viewBox="0 0 15 15" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 13 13 2M3 2h10v10"/></svg></a></div>
+      <small>© Midstep Studio</small></div></footer>
+</body>
+</html>

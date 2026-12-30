@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101927">
+  <meta name="referrer" content="no-referrer">
+  <title>開一下 · 半步工作室</title>
+  <meta name="description" content="搬走的第一天，女兒回來拿充電器。樓梯燈熄了。她有鑰匙，還是喊了爸爸。">
+  <link rel="canonical" href="https://midstep.github.io/door/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://midstep.github.io/door/">
+  <link rel="alternate" hreflang="en" href="https://midstep.github.io/en/door/">
+  <meta property="og:title" content="開一下 · 半步工作室">
+  <meta property="og:description" content="搬走的第一天，女兒回來拿充電器。樓梯燈熄了。她有鑰匙，還是喊了爸爸。">
+  <meta property="og:url" content="https://midstep.github.io/door/">
+  <meta property="og:image" content="https://midstep.github.io/media/door.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="home.css">
+  <script defer src="scene.js"></script>
+  <script defer src="pair.js"></script>
+  <script defer src="foley.js"></script>
+  <script defer src="home.js"></script>
+</head>
+<body>
+  <main>
+    <div class="pictures" aria-hidden="true"><div id="back"></div><div id="front"></div><div id="lamp"></div></div>
+    <div class="shade"></div>
+    <header>
+      <a id="studio" href="../" aria-label="回半步工作室">
+        <svg viewBox="0 0 110 110" width="29" height="29" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+          <path d="M54 79H63L50 100H62V106H37Z M76 77L93 95L107 89L110 95L91 103L69 82Z M29 23L66 14C77 -4 105 0 104 23L102 44Q100 83 63 86C49 87 38 82 31 74L0 79L34 49Q45 40 70 39L77 29ZM28 65Q44 45 81 46Q56 64 28 65ZM76 18a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z"/>
+        </svg>
+        <span>半步工作室</span>
+      </a>
+      <div class="tools"><a class="flip" href="../en/door/" lang="en">EN</a>
+        <button id="home" type="button" hidden>片頭</button>
+        <button type="button" id="pause" hidden></button>
+        <button type="button" id="sound" aria-label="關閉聲音">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3z"/>
+            <path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+            <path class="off" d="m16 9 6 6m-6 0 6-6"/>
+          </svg>
+        </button>
+        <button type="button" id="about" aria-label="怎麼玩與製作名單">?</button>
+      </div>
+    </header>
+    <section id="stage"></section>
+    <div id="notice" role="status"></div>
+    <noscript>請在可執行 JavaScript 的瀏覽器開啟這份檔案。</noscript>
+  </main>
+  <dialog id="guide">
+    <form method="dialog"><button value="ok" aria-label="關閉說明">×</button></form>
+    <p class="kicker">半步工作室　／　互動短篇</p>
+    <h2>開一下</h2>
+    <p>女兒今天搬走了。晚飯時，她發現充電器還在家裡。</p>
+    <p><b>一個人</b>　選一側，另一側依照劇本和你的動作接戲。每一幕可以先出手，也能等對方。沒有倒數。</p>
+    <p><b>兩個人</b>　在同一台電腦允許彈出式視窗，開兩扇視窗，建議分到兩個螢幕。輪流用滑鼠，或切換視窗按數字鍵。第一扇視窗播放共用聲音。關掉其中一扇可中止。</p>
+    <p><b>看一遍</b>　看一段不同於遊玩路線的演出。空白鍵暫停，方向鍵切鏡。玩完後也能換個角度重看剛才的經過。</p>
+    <hr>
+    <p class="fine">企劃、文字、程式與聲音　半步工作室<br>AI 協作製作，場景使用 GPT Image 繪製。聲音由瀏覽器即時計算，對白以字幕呈現。<br>關閉後不保存選擇。</p>
+  </dialog>
+</body>
+</html>

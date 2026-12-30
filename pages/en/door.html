@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101927">
+  <meta name="referrer" content="no-referrer">
+  <title>Can You Get That? · Midstep Studio</title>
+  <link rel="stylesheet" href="../../door/home.css">
+  <script defer src="scene.js"></script>
+  <script defer src="../../door/pair.js"></script>
+  <script defer src="../../door/foley.js"></script>
+  <script defer src="home.js"></script>
+</head>
+<body>
+  <main>
+    <div class="pictures" aria-hidden="true"><div id="back"></div><div id="front"></div><div id="lamp"></div></div>
+    <div class="shade"></div>
+    <header>
+      <a id="studio" href="../" aria-label="Back to Midstep Studio">
+        <svg viewBox="0 0 110 110" width="29" height="29" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+          <path d="M54 79H63L50 100H62V106H37Z M76 77L93 95L107 89L110 95L91 103L69 82Z M29 23L66 14C77 -4 105 0 104 23L102 44Q100 83 63 86C49 87 38 82 31 74L0 79L34 49Q45 40 70 39L77 29ZM28 65Q44 45 81 46Q56 64 28 65ZM76 18a5 5 0 1 0 10 0a5 5 0 1 0 -10 0Z"/>
+        </svg>
+        <span>Studio</span>
+      </a>
+      <div class="tools">
+        <button id="home" type="button" hidden>Title</button>
+        <button type="button" id="pause" hidden></button>
+        <button type="button" id="sound" aria-label="Mute">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 9h4l5-4v14l-5-4H3z"/>
+            <path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+            <path class="off" d="m16 9 6 6m-6 0 6-6"/>
+          </svg>
+        </button>
+        <button type="button" id="about" aria-label="How to play and credits">?</button>
+      </div>
+    </header>
+    <section id="stage"></section>
+    <div id="notice" role="status"></div>
+    <noscript>Please enable JavaScript to play.</noscript>
+  </main>
+  <dialog id="guide">
+    <form method="dialog"><button value="ok" aria-label="Close">×</button></form>
+    <p class="kicker">Midstep Studio · Interactive story</p>
+    <h2>Can You Get That?</h2>
+    <p>She moved out today. At dinnertime she realizes she left her charger at home.</p>
+    <p><b>Solo</b> Play the daughter outside or Dad inside. The other character responds to your choices. In each scene, you can go first or wait. Take your time.</p>
+    <p><b>Two players</b> Allow pop-ups and open two windows on the same computer. If you have two screens, put one window on each. Select Ready in both windows. Take turns clicking or switch windows and press 1, 2 or 3. The first window plays the sound for both of you. Close either window to stop.</p>
+    <p><b>Watch</b> See a separate performance. Press Space to pause and use the arrow keys to change shots. After playing solo, you can replay your own story from the other side of the door.</p>
+    <hr>
+    <p class="fine">Concept, writing, code and sound by Midstep Studio.<br>Made with AI assistance. Scenes illustrated with GPT Image. Your browser generates the sounds as you play. Dialogue appears as text.<br>Your choices are discarded when you close the page.</p>
+  </dialog>
+</body>
+</html>

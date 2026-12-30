@@ -1,0 +1,119 @@
+{
+  "studio": {
+    "zh": {
+      "name": "半步工作室",
+      "caption": "Midstep Studio",
+      "lead": "我們是一間從學畫開始的獨立工作室。用插畫、聲音和程式創作互動故事，也把製作時的實驗和原始碼分享出來。",
+      "intro": "第一個習題是，怎麼讓人看出一塊布的重量？",
+      "origin": [
+        "一塊布平放在桌上，另一塊被提起一角。接觸桌面的地方剩多少？陰影從哪裡開始變淡？原本想畫完一整張圖，最後先把這兩塊布放到一起看。",
+        "這個習慣留了下來。寫一場戲，我們會分別站到兩個角色的位置聽一次。畫水面，我們會讓同一圈漣漪走過不同的地方。需要動手才看得出差別，就把它做成能操作的東西。"
+      ],
+      "mark": [
+        "半步的鳥往右走，卻回頭看了一眼。",
+        "畫這隻鳥時，我們試過把兩隻腳都放下。後來挑了一點很喜歡的朱橙色，塗在抬起的腳尖上。結果每次一看，都只看見一隻小鞋子。最後擦掉了那點顏色，眼睛才又跟著牠往回看。"
+      ],
+      "foot": "作品回饋、技術問題和合作提議都可以在 GitHub 公開留言。目前沒有開放付費委託。請勿附上個人資料或未公開的檔案。",
+      "credits": "本站的插畫與故事使用生成式 AI 協作製作。作品頁列出各自的媒材與操作方式。"
+    },
+    "en": {
+      "name": "Midstep Studio",
+      "caption": "半步工作室",
+      "lead": "Midstep is an independent studio that grew out of a drawing exercise. We make interactive stories with illustration, sound and code, and share the experiments behind them.",
+      "intro": "Our first question was how to draw the weight of cloth.",
+      "origin": [
+        "One piece lay flat on the table. The other was lifted by a corner. How much of it still touched the table? Where did the shadow start to fade? What began as a plan for a full illustration came down to a comparison between two scraps of cloth.",
+        "We still work that way. We listen to a scene from each character’s side of the door. We follow a ripple as it reaches different parts of a reflection. When it helps to try something with your own hands, we make it interactive."
+      ],
+      "mark": [
+        "Our bird is walking to the right and looking back over its shoulder.",
+        "We tried planting both feet. Then we tried a dab of vermilion on one toe. We liked the colour, but all we could see was a little shoe. We kept one foot in the air and left the colour off. Where is the bird going? What made it look back?"
+      ],
+      "foot": "We’re not taking paid commissions at present. For feedback, technical questions or ideas for collaboration, leave a public note on GitHub. Please keep personal details and unpublished files out of the thread.",
+      "credits": "The illustrations and short story were made with generative AI assistance. Each work lists its medium and how to experience it."
+    }
+  },
+  "areas": [
+    {
+      "slug": "works",
+      "zh": [
+        "作品",
+        "圖像與故事",
+        "用手指讓一幅畫動起來，或和朋友各演一個角色。"
+      ],
+      "en": [
+        "Works",
+        "Pictures and stories",
+        "Set an illustration in motion or play a scene with a friend."
+      ]
+    },
+    {
+      "slug": "lab",
+      "zh": [
+        "研究",
+        "互動與程式",
+        "將製作時遇到的問題拆開來，改一個數值，看看畫面會怎麼變。"
+      ],
+      "en": [
+        "Lab",
+        "Experiments in code",
+        "Take apart a detail from a finished piece. Change one value and see what happens to the picture."
+      ]
+    },
+    {
+      "slug": "journal",
+      "zh": [
+        "手記",
+        "創作手記",
+        "從一句對白、一次試演談起，寫下作品成形時做過的選擇。"
+      ],
+      "en": [
+        "Journal",
+        "Studio notes",
+        "A line of dialogue, a rehearsal, a choice we made along the way. Read the stories behind the work."
+      ]
+    }
+  ],
+  "works": [
+    {
+      "slug": "shore",
+      "art": "shore.webp",
+      "zh": [
+        "水岸",
+        "互動插畫",
+        "有一隻鳥停在淺灘，抬起的腳尖一直沒有落地。碰一下水面，看看倒影裡的腳。",
+        "點水面或以 Tab 選取畫面後按空白鍵。右上角可以暫停。",
+        "開啟水岸",
+        "向量圖形、Canvas 動畫"
+      ],
+      "en": [
+        "Shore",
+        "Interactive illustration",
+        "One foot never quite touches the ground. Tap the shallows and watch what happens to the foot in the reflection.",
+        "Tap the water, or focus the picture with Tab and press Space. Pause at the top right.",
+        "Visit the shore",
+        "Vector artwork and Canvas animation"
+      ]
+    },
+    {
+      "slug": "door",
+      "art": "door.webp",
+      "zh": [
+        "開一下",
+        "互動短篇",
+        "搬走的第一天，女兒回來拿充電器。樓梯燈熄了。她有鑰匙，還是喊了爸爸。",
+        "一人選一個角色，或在同一台電腦用兩扇視窗合演。選「看一遍」可看約 38 秒的固定演出。",
+        "打開故事",
+        "繁體中文字幕、AI 協作插畫、程式擬音"
+      ],
+      "en": [
+        "Can You Get That?",
+        "Interactive story",
+        "On the day she moves out, a daughter goes back for her charger. The stairwell light goes out. She has a key, but she calls for Dad.",
+        "Choose a role, play with someone in two windows on the same computer, or watch the 38-second cut.",
+        "Play the story",
+        "English text, AI-assisted illustration and synthesized sound effects"
+      ]
+    }
+  ]
+}
