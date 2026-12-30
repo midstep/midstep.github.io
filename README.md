@@ -1,6 +1,6 @@
 # 半步工作室 · Midstep Studio
 
-[官網](https://midstep.github.io/) · [English](https://midstep.github.io/en/) · [作品](https://midstep.github.io/works/) · [研究](https://midstep.github.io/lab/) · [手記](https://midstep.github.io/journal/)
+[官網](https://midstep.tw/) · [English](https://midstep.tw/en/) · [作品](https://midstep.tw/works/) · [研究](https://midstep.tw/lab/) · [手記](https://midstep.tw/journal/)
 
 這裡放半步的網站、可在瀏覽器演出的作品，以及從作品拆出來的實驗。想先讀一小段程式，可以從 [wave.js](docs/wave.js) 開始。它把畫面上的兩個點換算成水面距離，讓你預測哪一點會先碰到波峰。
 
@@ -8,9 +8,9 @@ This repository contains the bilingual studio site, browser pieces and interacti
 
 | 看作品或實驗 · Try it | 找實作 · Read the code |
 | --- | --- |
-| [水岸](https://midstep.github.io/shore/) · [Shore](https://midstep.github.io/en/shore/) | [倒影取樣 · Reflection sampling](docs/shore/estuary.js) |
-| [波峰先碰到哪裡？](https://midstep.github.io/lab/waves/) · [Ripple timing](https://midstep.github.io/en/lab/waves/) | [計算與試演 · Interactive diagram](docs/wave.js) |
-| [開一下](https://midstep.github.io/door/) · [Can You Get That?](https://midstep.github.io/en/door/) | [角色與時序](docs/door/scene.js) · [English scene](docs/en/door/scene.js) · [Dual windows](docs/door/pair.js) · [Web Audio](docs/door/foley.js) |
+| [水岸](https://midstep.tw/shore/) · [Shore](https://midstep.tw/en/shore/) | [倒影取樣 · Reflection sampling](docs/shore/estuary.js) |
+| [波峰先碰到哪裡？](https://midstep.tw/lab/waves/) · [Ripple timing](https://midstep.tw/en/lab/waves/) | [計算與試演 · Interactive diagram](docs/wave.js) |
+| [開一下](https://midstep.tw/door/) · [Can You Get That?](https://midstep.tw/en/door/) | [角色與時序](docs/door/scene.js) · [English scene](docs/en/door/scene.js) · [Dual windows](docs/door/pair.js) · [Web Audio](docs/door/foley.js) |
 
 ## 本機試看 · Run locally
 
