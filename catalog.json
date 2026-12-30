@@ -3,34 +3,44 @@
     "zh": {
       "name": "半步工作室",
       "caption": "Midstep Studio",
-      "lead": "我們是一間從學畫開始的獨立工作室。用插畫、聲音和程式創作互動故事，也把製作時的實驗和原始碼分享出來。",
-      "intro": "第一個習題是，怎麼讓人看出一塊布的重量？",
+      "lead": "半步是一間獨立工作室，做創作、研究和軟體開發。我們從學畫開始，第一個想弄懂的問題，是怎麼畫出一塊布的重量。",
+      "intro": "一塊布攤在桌上，另一塊提起一角。",
       "origin": [
-        "一塊布平放在桌上，另一塊被提起一角。接觸桌面的地方剩多少？陰影從哪裡開始變淡？原本想畫完一整張圖，最後先把這兩塊布放到一起看。",
-        "這個習慣留了下來。寫一場戲，我們會分別站到兩個角色的位置聽一次。畫水面，我們會讓同一圈漣漪走過不同的地方。需要動手才看得出差別，就把它做成能操作的東西。"
+        "先看它們還有多少地方貼著桌面，再看影子從哪裡開始變淡。原本想一口氣畫完一整張插畫，後來決定，先練習畫這兩塊布。"
       ],
       "mark": [
         "半步的鳥往右走，卻回頭看了一眼。",
         "畫這隻鳥時，我們試過把兩隻腳都放下。後來挑了一點很喜歡的朱橙色，塗在抬起的腳尖上。結果每次一看，都只看見一隻小鞋子。最後擦掉了那點顏色，眼睛才又跟著牠往回看。"
       ],
       "foot": "作品回饋、技術問題和合作提議都可以在 GitHub 公開留言。目前沒有開放付費委託。請勿附上個人資料或未公開的檔案。",
-      "credits": "本站的插畫與故事使用生成式 AI 協作製作。作品頁列出各自的媒材與操作方式。"
+      "credits": "本站的插畫與故事使用生成式 AI 協作製作。作品頁列出各自的媒材與操作方式。",
+      "purpose": "一起工作的理由",
+      "how": [
+        "畫了一張圖，拿給另一個人看。他先注意到的，往往是你差點裁掉的地方。",
+        "半步想留住這種合作的機會。我們會把還能改的東西提早交給彼此。有時是一張草圖，有時是一段聲音，也可能是一個還沒找出原因的程式錯誤。提出問題的人可以換一個方法試，接手的人也可以把原來的猜想推翻。",
+        "有的嘗試成了作品，有的發展成日常使用的軟體。有時弄清楚一件事，寫下別人可以重做的實驗，工作就完成了。"
+      ]
     },
     "en": {
       "name": "Midstep Studio",
       "caption": "半步工作室",
-      "lead": "Midstep is an independent studio that grew out of a drawing exercise. We make interactive stories with illustration, sound and code, and share the experiments behind them.",
-      "intro": "Our first question was how to draw the weight of cloth.",
+      "lead": "Midstep is an independent studio for creative work, research and software development. We began with a drawing question. How do you show the weight of cloth?",
+      "intro": "One piece lies flat on the table. The other is lifted by a corner.",
       "origin": [
-        "One piece lay flat on the table. The other was lifted by a corner. How much of it still touched the table? Where did the shadow start to fade? What began as a plan for a full illustration came down to a comparison between two scraps of cloth.",
-        "We still work that way. We listen to a scene from each character’s side of the door. We follow a ripple as it reaches different parts of a reflection. When it helps to try something with your own hands, we make it interactive."
+        "How much fabric still touches the tabletop? Where does the shadow begin to soften? We had planned to finish a whole illustration. We decided to start by drawing just these two pieces of cloth."
       ],
       "mark": [
         "Our bird is walking to the right and looking back over its shoulder.",
         "We tried planting both feet. Then we tried a dab of vermilion on one toe. We liked the colour, but all we could see was a little shoe. We kept one foot in the air and left the colour off. Where is the bird going? What made it look back?"
       ],
       "foot": "We’re not taking paid commissions at present. For feedback, technical questions or ideas for collaboration, leave a public note on GitHub. Please keep personal details and unpublished files out of the thread.",
-      "credits": "The illustrations and short story were made with generative AI assistance. Each work lists its medium and how to experience it."
+      "credits": "The illustrations and short story were made with generative AI assistance. Each work lists its medium and how to experience it.",
+      "purpose": "Why work together?",
+      "how": [
+        "Show someone a picture and the first thing they notice may be the very detail you almost cropped out.",
+        "We share things while there’s still time to change them. It might be a sketch, a few seconds of sound or a bug we can’t explain yet. The person who brought the question can try another approach. The person who picks it up can challenge the premise.",
+        "Some of these exchanges turn into finished works. Others lead to software we use every day. Sometimes we finish with an answer and an experiment someone else can repeat."
+      ]
     }
   },
   "areas": [
@@ -38,45 +48,52 @@
       "slug": "works",
       "zh": [
         "作品",
-        "圖像與故事",
-        "用手指讓一幅畫動起來，或和朋友各演一個角色。"
+        "作品與專案",
+        "打開一件作品，看看怎麼玩、怎麼用，或和誰一起試。",
+        "半步的作品與專案，附使用方式、媒材和相關原件。"
       ],
       "en": [
         "Works",
-        "Pictures and stories",
-        "Set an illustration in motion or play a scene with a friend."
+        "Projects",
+        "Explore a project on your own or with someone else.",
+        "Works and projects by Midstep Studio, with instructions and materials."
       ]
     },
     {
       "slug": "lab",
       "zh": [
         "研究",
-        "互動與程式",
-        "將製作時遇到的問題拆開來，改一個數值，看看畫面會怎麼變。"
+        "研究與實驗",
+        "從一個問題出發。讀方法、動手試，也看看實驗沒回答什麼。",
+        "研究問題、實驗方法、結果與限制。"
       ],
       "en": [
         "Lab",
-        "Experiments in code",
-        "Take apart a detail from a finished piece. Change one value and see what happens to the picture."
+        "Research",
+        "See how a question was tested, try it yourself and find out what’s still open.",
+        "Research questions, experiments, results and their limits."
       ]
     },
     {
       "slug": "journal",
       "zh": [
         "手記",
-        "創作手記",
-        "從一句對白、一次試演談起，寫下作品成形時做過的選擇。"
+        "工作室手記",
+        "寫下製作時的取捨。換一個人，或換一種做法，結果會差在哪裡？",
+        "半步的創作筆記、開發經驗與觀察。"
       ],
       "en": [
         "Journal",
         "Studio notes",
-        "A line of dialogue, a rehearsal, a choice we made along the way. Read the stories behind the work."
+        "Notes on the choices we made and the alternatives we tried.",
+        "Notes from the studio on making things, writing software and changing our minds."
       ]
     }
   ],
   "works": [
     {
       "slug": "shore",
+      "featured": 3,
       "art": "shore.webp",
       "zh": [
         "水岸",
@@ -93,10 +110,22 @@
         "Tap the water, or focus the picture with Tab and press Space. Pause at the top right.",
         "Visit the shore",
         "Vector artwork and Canvas animation"
+      ],
+      "related": {
+        "route": "lab/waves/",
+        "zh": "試水波實驗",
+        "en": "Ripple experiment"
+      },
+      "assets": [
+        "shore/bird.png",
+        "shore/estuary.js",
+        "shore/mark.svg",
+        "shore/site.css"
       ]
     },
     {
       "slug": "door",
+      "featured": 4,
       "art": "door.webp",
       "zh": [
         "開一下",
@@ -113,7 +142,84 @@
         "Choose a role, play with someone in two windows on the same computer, or watch the 38-second cut.",
         "Play the story",
         "English text, AI-assisted illustration and synthesized sound effects"
+      ],
+      "related": {
+        "route": "journal/switch/",
+        "zh": "讀創作手記",
+        "en": "Read the notes"
+      },
+      "assets": [
+        "door/art/hall.webp",
+        "door/art/hands.webp",
+        "door/art/table.webp",
+        "door/foley.js",
+        "door/home.css",
+        "door/home.js",
+        "door/pair.js",
+        "door/scene.js",
+        "en/door/home.js",
+        "en/door/scene.js"
       ]
+    }
+  ],
+  "lab": [
+    {
+      "slug": "waves",
+      "featured": 1,
+      "art": "shore.webp",
+      "assets": [
+        "wave.js"
+      ],
+      "experiment": "waves",
+      "zh": [
+        "波峰先碰到哪裡？",
+        "互動實驗・Canvas",
+        "在畫面上量起來一樣遠，水波卻先碰到右邊。改變角度，看看能不能讓下面的點先動。",
+        "",
+        "動手試試",
+        ""
+      ],
+      "en": [
+        "Which point does the crest reach first?",
+        "Interactive study · Canvas",
+        "Two points are equally far from a splash on screen. Why does the wave reach the one on the right first?",
+        "",
+        "Try the experiment",
+        ""
+      ]
+    }
+  ],
+  "journal": [
+    {
+      "slug": "switch",
+      "featured": 2,
+      "art": "door.webp",
+      "article": "article.json",
+      "zh": [
+        "「爸，幫我開一下。」",
+        "寫對白",
+        "寫這句話的時候，我們知道女兒要爸爸開什麼。麻煩的是，寫到爸爸伸手那一刻，我們還是知道。",
+        "",
+        "讀手記",
+        ""
+      ],
+      "en": [
+        "“Dad, can you get that?”",
+        "Dialogue",
+        "When we wrote the daughter’s line, we knew what she wanted her father to do. The trouble was, we still knew when it was time to write his next move.",
+        "",
+        "Read the note",
+        ""
+      ],
+      "related": {
+        "route": "door/",
+        "zh": "進入《開一下》",
+        "en": "Play Can You Get That?"
+      },
+      "alt": {
+        "zh": "女兒在樓梯間，父親在廚房，一扇門隔在中間。",
+        "en": "A door divides the scene. The daughter is on the landing, her father in the kitchen."
+      }
     }
   ]
 }

@@ -165,3 +165,9 @@ figcaption{text-align:center;margin-top:10px}
  .sections .spot{width:48px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.practice{display:grid;grid-template-columns:1fr 2.2fr;gap:4vw;padding:56px 0 36px;border-top:1px solid var(--line)}
+.practice h2{margin:0}
+.practice p{max-width:36em}
+main .sections{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+@media(max-width:800px){.practice{display:block;padding:32px 0 12px}.practice h2{margin-bottom:20px}main .sections{grid-template-columns:1fr}}
